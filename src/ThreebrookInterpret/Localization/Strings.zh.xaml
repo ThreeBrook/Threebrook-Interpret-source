@@ -152,6 +152,25 @@
     <sys:String x:Key="S.Pin.TranslationCopied" xml:space="preserve">已复制译文</sys:String>
     <sys:String x:Key="S.Pin.WindowTitle" xml:space="preserve">三溪通译 钉图</sys:String>
 
+    <sys:String x:Key="S.Record.CaptureError" xml:space="preserve">录制中途出错，已保留出错前的部分：{0}</sys:String>
+    <sys:String x:Key="S.Record.CopyTip" xml:space="preserve">生成文件并复制到剪贴板，可直接粘贴到聊天窗口</sys:String>
+    <sys:String x:Key="S.Record.Discard" xml:space="preserve">放弃录制</sys:String>
+    <sys:String x:Key="S.Record.Done" xml:space="preserve">录制完成</sys:String>
+    <sys:String x:Key="S.Record.Encoding" xml:space="preserve">正在生成 {0}… {1}%</sys:String>
+    <sys:String x:Key="S.Record.Failed" xml:space="preserve">生成失败：{0}</sys:String>
+    <sys:String x:Key="S.Record.FilterGif" xml:space="preserve">GIF 动图|*.gif</sys:String>
+    <sys:String x:Key="S.Record.FilterMp4" xml:space="preserve">MP4 视频|*.mp4</sys:String>
+    <sys:String x:Key="S.Record.GifHint" xml:space="preserve">适合发聊天、贴进文档；最多 15 帧/秒，画面颜色多时文件较大</sys:String>
+    <sys:String x:Key="S.Record.Limit" xml:space="preserve">已录满 {0} 分钟，自动停止</sys:String>
+    <sys:String x:Key="S.Record.Mp4Failed" xml:space="preserve">系统视频编码出错（{0}）。Windows N 版需要先安装“媒体功能包”，也可以改存 GIF</sys:String>
+    <sys:String x:Key="S.Record.Mp4Hint" xml:space="preserve">文件小、画质好，30 帧/秒</sys:String>
+    <sys:String x:Key="S.Record.Pause" xml:space="preserve">暂停</sys:String>
+    <sys:String x:Key="S.Record.Resume" xml:space="preserve">继续录制</sys:String>
+    <sys:String x:Key="S.Record.Save" xml:space="preserve">保存</sys:String>
+    <sys:String x:Key="S.Record.SaveTip" xml:space="preserve">保存到文件</sys:String>
+    <sys:String x:Key="S.Record.Stop" xml:space="preserve">停止</sys:String>
+    <sys:String x:Key="S.Record.StopTip" xml:space="preserve">停止录制，选择导出格式</sys:String>
+    <sys:String x:Key="S.Record.WindowTitle" xml:space="preserve">三溪通译 录屏</sys:String>
     <sys:String x:Key="S.Settings.About" xml:space="preserve">关于</sys:String>
     <sys:String x:Key="S.Settings.AboutText" xml:space="preserve">轻巧的托盘翻译工具：划词翻译、截图翻译、输入翻译、截图钉图、剪贴板历史。</sys:String>
     <sys:String x:Key="S.Settings.AddEngine" xml:space="preserve">添加引擎</sys:String>
@@ -232,6 +251,7 @@
     <sys:String x:Key="S.Settings.PasteOnSelectHint" xml:space="preserve">在历史窗口按 Enter 或双击时，复制后粘贴到之前的窗口</sys:String>
     <sys:String x:Key="S.Settings.PinTextHint" xml:space="preserve">钉图会在本机自动识别图上的文字：在文字上拖动即可选取，再复制或翻译。在文字以外的地方拖动，或按住 Ctrl 拖动，可以移动钉图。</sys:String>
     <sys:String x:Key="S.Settings.ProductSite" xml:space="preserve">产品主页</sys:String>
+    <sys:String x:Key="S.Settings.RecordFormat" xml:space="preserve">录屏格式</sys:String>
     <sys:String x:Key="S.Settings.Region" xml:space="preserve">区域</sys:String>
     <sys:String x:Key="S.Settings.RegionTip" xml:space="preserve">腾讯默认 ap-guangzhou；Azure 填资源所在区域，如 eastasia</sys:String>
     <sys:String x:Key="S.Settings.RemoveEngine" xml:space="preserve">删除选中的引擎</sys:String>
@@ -355,6 +375,7 @@
     <sys:String x:Key="S.Shot.Pin" xml:space="preserve">钉在桌面（F3）</sys:String>
     <sys:String x:Key="S.Shot.PinTranslate" xml:space="preserve">原位翻译：钉在桌面，直接在图上显示译文（I）</sys:String>
     <sys:String x:Key="S.Shot.PinTranslateLabel" xml:space="preserve">原位翻译</sys:String>
+    <sys:String x:Key="S.Shot.Record" xml:space="preserve">录屏：录成 GIF 动图或 MP4 视频（R）</sys:String>
     <sys:String x:Key="S.Shot.Rect" xml:space="preserve">矩形（1，按住 Shift 画正方形）</sys:String>
     <sys:String x:Key="S.Shot.Redo" xml:space="preserve">重做（Ctrl+Y）</sys:String>
     <sys:String x:Key="S.Shot.SampleText" xml:space="preserve">这里改成周五</sys:String>

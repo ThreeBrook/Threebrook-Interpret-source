@@ -2,14 +2,14 @@
 <Window x:Class="ThreebrookInterpret.Views.LongScreenshotWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="{DynamicResource S.Long.WindowTitle}" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Title="{DynamicResource S.Long.WindowTitle}" WindowStyle="None" Background="Transparent"
         ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" ShowActivated="False"
         SizeToContent="WidthAndHeight" WindowStartupLocation="Manual"
         FontFamily="{StaticResource F.Body}" FontSize="13" Foreground="{DynamicResource B.Text}"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
-    <Grid Margin="12">
-        <Border Background="{DynamicResource B.Card}" CornerRadius="12" Effect="{DynamicResource WindowShadow}"/>
-        <Border Background="{DynamicResource B.Card}" BorderBrush="{DynamicResource B.Border}" BorderThickness="1" CornerRadius="12"
+    <Grid>
+        <!-- 普通窗口（不开 AllowsTransparency）才能对截图隐藏，圆角由 RegionFrame.SetupBar 处理 -->
+        <Border x:Name="Card" Background="{DynamicResource B.Card}" BorderBrush="{DynamicResource B.Border}" BorderThickness="1" CornerRadius="12"
                 Padding="16,12,12,14" Width="268">
             <StackPanel>
                 <DockPanel>

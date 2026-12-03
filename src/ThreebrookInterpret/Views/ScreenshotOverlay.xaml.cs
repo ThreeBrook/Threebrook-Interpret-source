@@ -249,6 +249,8 @@ public partial class ScreenshotOverlay : Window
             Recognize(translate: true);
         else if (e.Key == Key.L)
             LongShot();
+        else if (e.Key == Key.R)
+            Record();
     }
 
     private void Reset()
@@ -416,7 +418,17 @@ public partial class ScreenshotOverlay : Window
         App.Instance.StartLongScreenshot(region);
     }
 
+    /// <summary>录屏：收起遮罩，录这块屏幕区域，停止后导出 GIF / MP4（标注不带入）。</summary>
+    private void Record()
+    {
+        var pixels = ToPixels(_selection);
+        var region = new System.Drawing.Rectangle(_bounds.Left + pixels.X, _bounds.Top + pixels.Y, pixels.Width, pixels.Height);
+        Close();
+        App.Instance.StartScreenRecording(region);
+    }
+
     private void LongShot_Click(object sender, RoutedEventArgs e) => LongShot();
+    private void Record_Click(object sender, RoutedEventArgs e) => Record();
     private void Ocr_Click(object sender, RoutedEventArgs e) => Recognize(translate: false);
     private void Translate_Click(object sender, RoutedEventArgs e) => Recognize(translate: true);
     private void Pin_Click(object sender, RoutedEventArgs e) => Pin();

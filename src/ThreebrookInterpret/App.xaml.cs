@@ -71,6 +71,16 @@ public partial class App : Application
             return;
         }
 
+        // 开发用：合成画面走一遍录屏存帧和 GIF / MP4 导出，检查能读回、帧数和时长对（不读写用户数据）
+        if (e.Args.Length is 2 or 3 && e.Args[0] == "--record-test")
+        {
+            base.OnStartup(e);
+            PreviewRenderer.RecordTest(e.Args[1], live: e.Args.Length == 3 && e.Args[2] == "live");
+            IsExiting = true;
+            Shutdown();
+            return;
+        }
+
         // 安装包 / 卸载：进入安装模式，不占用单实例、不读写配置、不建托盘
         if (Setup.SetupEntry.TryRun(this, e.Args))
         {
@@ -306,9 +316,26 @@ public partial class App : Application
         _longScreenshot.Start();
     }
 
+    private RecordWindow? _recordWindow;
+
+    /// <summary>录屏：截图遮罩里框选后点「录屏」进入，region 为屏幕物理像素区域。</summary>
+    public void StartScreenRecording(System.Drawing.Rectangle region)
+    {
+        if (_recordWindow != null || _longScreenshot != null || region.Width < 16 || region.Height < 16)
+            return;
+        _recordWindow = new RecordWindow(region);
+        _recordWindow.Closed += (_, _) =>
+        {
+            _recordWindow = null;
+            Dispatcher.BeginInvoke(CollectGarbage, DispatcherPriority.ApplicationIdle);
+        };
+        _recordWindow.Start();
+    }
+
     private void StartScreenshot(bool translateMode)
     {
-        if (_screenshotOverlay != null || _longScreenshot != null)
+        // 长截图、录屏进行中不再开截图遮罩（遮罩会被截进去）
+        if (_screenshotOverlay != null || _longScreenshot != null || _recordWindow != null)
             return;
 
         var (image, bounds) = ScreenCapture.CaptureVirtualScreen();

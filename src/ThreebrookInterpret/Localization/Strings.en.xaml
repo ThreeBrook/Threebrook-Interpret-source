@@ -152,6 +152,25 @@
     <sys:String x:Key="S.Pin.TranslationCopied" xml:space="preserve">Translation copied</sys:String>
     <sys:String x:Key="S.Pin.WindowTitle" xml:space="preserve">Threebrook Interpret Pin</sys:String>
 
+    <sys:String x:Key="S.Record.CaptureError" xml:space="preserve">Recording stopped by an error; the part before it is kept: {0}</sys:String>
+    <sys:String x:Key="S.Record.CopyTip" xml:space="preserve">Create the file and copy it to the clipboard, ready to paste into a chat</sys:String>
+    <sys:String x:Key="S.Record.Discard" xml:space="preserve">Discard recording</sys:String>
+    <sys:String x:Key="S.Record.Done" xml:space="preserve">Recording finished</sys:String>
+    <sys:String x:Key="S.Record.Encoding" xml:space="preserve">Creating {0}… {1}%</sys:String>
+    <sys:String x:Key="S.Record.Failed" xml:space="preserve">Couldn't create the file: {0}</sys:String>
+    <sys:String x:Key="S.Record.FilterGif" xml:space="preserve">GIF animation|*.gif</sys:String>
+    <sys:String x:Key="S.Record.FilterMp4" xml:space="preserve">MP4 video|*.mp4</sys:String>
+    <sys:String x:Key="S.Record.GifHint" xml:space="preserve">Good for chats and documents; up to 15 fps, larger when the picture has many colors</sys:String>
+    <sys:String x:Key="S.Record.Limit" xml:space="preserve">Reached the {0}-minute limit and stopped</sys:String>
+    <sys:String x:Key="S.Record.Mp4Failed" xml:space="preserve">The Windows video encoder failed ({0}). Windows N editions need the Media Feature Pack; you can also save as GIF</sys:String>
+    <sys:String x:Key="S.Record.Mp4Hint" xml:space="preserve">Small file, sharp picture, 30 fps</sys:String>
+    <sys:String x:Key="S.Record.Pause" xml:space="preserve">Pause</sys:String>
+    <sys:String x:Key="S.Record.Resume" xml:space="preserve">Resume recording</sys:String>
+    <sys:String x:Key="S.Record.Save" xml:space="preserve">Save</sys:String>
+    <sys:String x:Key="S.Record.SaveTip" xml:space="preserve">Save to a file</sys:String>
+    <sys:String x:Key="S.Record.Stop" xml:space="preserve">Stop</sys:String>
+    <sys:String x:Key="S.Record.StopTip" xml:space="preserve">Stop recording and choose a format</sys:String>
+    <sys:String x:Key="S.Record.WindowTitle" xml:space="preserve">Threebrook Interpret Screen Recording</sys:String>
     <sys:String x:Key="S.Settings.About" xml:space="preserve">About</sys:String>
     <sys:String x:Key="S.Settings.AboutText" xml:space="preserve">A lightweight tray translator: selection, screenshot and typed translation, screenshot pins and clipboard history.</sys:String>
     <sys:String x:Key="S.Settings.AddEngine" xml:space="preserve">Add engine</sys:String>
@@ -232,6 +251,7 @@
     <sys:String x:Key="S.Settings.PasteOnSelectHint" xml:space="preserve">Pressing Enter or double-clicking in the history window copies the item and pastes it into the previous window</sys:String>
     <sys:String x:Key="S.Settings.PinTextHint" xml:space="preserve">Text in pinned images is recognized automatically on your computer. Drag across the text to select it, then copy or translate it. To move the image, drag outside the text or hold Ctrl while dragging.</sys:String>
     <sys:String x:Key="S.Settings.ProductSite" xml:space="preserve">Product</sys:String>
+    <sys:String x:Key="S.Settings.RecordFormat" xml:space="preserve">Recording</sys:String>
     <sys:String x:Key="S.Settings.Region" xml:space="preserve">Region</sys:String>
     <sys:String x:Key="S.Settings.RegionTip" xml:space="preserve">Tencent defaults to ap-guangzhou; for Azure use the resource region, such as eastasia</sys:String>
     <sys:String x:Key="S.Settings.RemoveEngine" xml:space="preserve">Remove selected engine</sys:String>
@@ -355,6 +375,7 @@
     <sys:String x:Key="S.Shot.Pin" xml:space="preserve">Pin to desktop (F3)</sys:String>
     <sys:String x:Key="S.Shot.PinTranslate" xml:space="preserve">Translate in place: pin it and show the translation on the image (I)</sys:String>
     <sys:String x:Key="S.Shot.PinTranslateLabel" xml:space="preserve">In place</sys:String>
+    <sys:String x:Key="S.Shot.Record" xml:space="preserve">Record screen as a GIF or MP4 (R)</sys:String>
     <sys:String x:Key="S.Shot.Rect" xml:space="preserve">Rectangle (1; hold Shift for a square)</sys:String>
     <sys:String x:Key="S.Shot.Redo" xml:space="preserve">Redo (Ctrl+Y)</sys:String>
     <sys:String x:Key="S.Shot.SampleText" xml:space="preserve">Change to Friday</sys:String>

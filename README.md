@@ -35,7 +35,7 @@
 | --- | --- | --- |
 | 打进去回车就翻，中英文自动判断方向。 | 在任何程序里选中文字，按一下就翻（UI Automation 读选区，读不到再模拟复制）。 | 框选屏幕一块区域，内置 PaddleOCR 高精度识别（本机、不联网）后翻译。 |
 
-另外两个快捷键：`Alt+S` 截图（标注、钉图、长截图、识别文字、复制保存），`Alt+H` 历史记录（剪贴板的文字和图片，回车粘贴；翻译过的原文和译文，单击还原）。五个快捷键都可以在设置里改成任意组合。钉在桌面的截图会自动识别文字，直接在图上拖动选字、复制、翻译；也可以原位翻译，译文直接盖在图上原文的位置。
+另外两个快捷键：`Alt+S` 截图（标注、钉图、长截图、录屏 GIF / MP4、识别文字、复制保存），`Alt+H` 历史记录（剪贴板的文字和图片，回车粘贴；翻译过的原文和译文，单击还原）。五个快捷键都可以在设置里改成任意组合。钉在桌面的截图会自动识别文字，直接在图上拖动选字、复制、翻译；也可以原位翻译，译文直接盖在图上原文的位置。
 
 <table>
 <tr>
@@ -95,6 +95,7 @@ flowchart TB
         SO["截图遮罩<br/>选区 · 标注"]
         PIN["钉图"]
         LONG["长截图<br/>ScrollStitcher"]
+        REC["录屏<br/>GIF · MP4"]
         HIS["剪贴板历史"]
         SET["设置"]
     end
@@ -119,7 +120,7 @@ flowchart TB
     TRAY --> SET
     TW --> SEL
     SO --> CAP --> OCR
-    SO --> PIN & LONG
+    SO --> PIN & LONG & REC
     TW & SO --> GL --> ENG
     ENG --> NET
     ENG --> LLM
@@ -146,8 +147,8 @@ src/ThreebrookInterpret/
   App.xaml.cs                 托盘、快捷键、各功能入口；--render-previews、安装 / 卸载模式分流
   AppInfo.cs                  产品名、网址、版本（内部标识一律 ThreebrookInterpret）
   Translation/                翻译引擎：ITranslator 实现，在 TranslatorFactory 注册；Glossary 术语表
-  Services/                   快捷键、划词、截屏、OCR、剪贴板历史、配置、DPAPI、开机自启、预览渲染
-  Views/                      翻译窗口、截图遮罩与标注、钉图、长截图、剪贴板历史、设置、自绘标题栏
+  Services/                   快捷键、划词、截屏、录屏（GIF 编码器、Media Foundation MP4）、OCR、剪贴板历史、配置、DPAPI、开机自启、预览渲染
+  Views/                      翻译窗口、截图遮罩与标注、钉图、长截图、录屏、剪贴板历史、设置、自绘标题栏
   Setup/                      安装 / 卸载向导与引擎：安装包格式、回滚、快捷方式、卸载信息、许可协议
   Localization/               界面文字 Strings.zh.xaml / Strings.en.xaml（键一一对应）
   Theme/                      浅色 / 深色颜色（由三溪外观规范生成）、字体与图标、控件样式
@@ -170,6 +171,7 @@ dotnet build src/ThreebrookInterpret -c Debug                       # 编译（�
 .\publish.ps1 -Package                                               # dist\package：安装包 + 绿色版（约 93 MB，都自带运行时和高精度识别）+ build-info.txt
 ThreebrookInterpret.exe --render-previews <目录>                     # 各窗口 中英文 × 浅深色 渲染成 PNG（屏幕外，不读写用户数据）
 ThreebrookInterpret.exe --render-promo <目录>                        # 宣传图：6 个场景 × 中英文 × 浅深色，2880×1800，带文案 / 不带文案（-clean）各一张
+ThreebrookInterpret.exe --record-test <目录> [live]                  # 录屏自检：合成画面导出 GIF / MP4 并读回检查帧数、时长、画面（结果 record-test.txt）；live 再在真实屏幕录 2 秒看帧率（不保存画面）
 ```
 
 - **测安装包一律加 `--test`**：换一个 AppId 和名字，不碰开机自启和真实数据。静默装 `Setup.exe --silent --dir <临时目录> --test`，卸 `ThreebrookInterpret.exe --uninstall --silent --test`；`THREEBROOK_SETUP_FAIL_AT=<n>|end` 模拟出错验证回滚，日志在 `%TEMP%\ThreebrookInterpret-Setup.log`。
@@ -204,13 +206,14 @@ flowchart LR
 | --- | --- |
 | `Alt+Q` | 输入翻译 |
 | `Alt+D` | 划词翻译（先选中文字） |
-| `Alt+S` | 截图：框选后可识别文字、翻译、原位翻译、钉图、复制、保存 |
+| `Alt+S` | 截图：框选后可识别文字、翻译、原位翻译、钉图、长截图、录屏、复制、保存 |
 | `Alt+W` | 截图翻译：框选后直接识别并翻译 |
 | `Alt+H` | 历史记录：「剪贴板」页（文字 + 图片，Enter 粘贴到原来的光标处）和「翻译」页（单击还原到翻译窗口） |
 
 - 截图时鼠标移到哪个窗口就高亮它，单击选中该窗口（桌面上单击选中整个屏幕），拖动自由框选；拖边和角调整大小，方向键微调位置，Shift + 方向键调整大小。
-- 截图界面：Enter / Ctrl+C 复制，Ctrl+S 保存，F3 钉图，I 原位翻译，O 识别文字，T 翻译，L 长截图，右键 / Esc 取消。
+- 截图界面：Enter / Ctrl+C 复制，Ctrl+S 保存，F3 钉图，I 原位翻译，O 识别文字，T 翻译，L 长截图，R 录屏，右键 / Esc 取消。
 - 标注工具（数字键 1–8）：矩形、椭圆、箭头、画笔、荧光笔、文字、马赛克、序号；Ctrl+Z / Ctrl+Y 撤销重做；复制、保存、钉图都带标注，识别文字用原图。
+- 录屏：框选后点工具栏的录屏按钮或按 R。选区四周出现边框，旁边的小控制条显示计时，可暂停 / 继续、停止、放弃（边框和控制条不会被录进去，鼠标指针会录进去，不录声音）。停止后选 GIF（最多 15 帧/秒，适合发聊天）或 MP4（30 帧/秒，系统自带 H.264 编码，文件小），「复制」把生成的文件放进剪贴板，可直接粘贴到聊天窗口，「保存」存到截图保存目录或另存为。默认格式在 设置 › 截图与识别 › 录屏格式；单次最长 30 分钟。Windows N 版要先装“媒体功能包”才能存 MP4。
 - 钉图：拖动移动，滚轮缩放，Ctrl+滚轮调透明度，双击 / Esc 关闭，右键更多操作。
 - 翻译历史：`Alt+H` 历史窗口的「翻译」页（翻译窗口标题栏的历史按钮也直接打开这一页；托盘菜单“历史记录”和 Alt+H 是同一个窗口），可搜索原文和译文；单击或 Enter 打开（原文和当时的译文放回翻译窗口，不重新翻译，右上角标“历史 · 时间”），Ctrl+C 复制译文，Delete 删除。默认 500 条 / 90 天，设置 › 历史记录 里可关闭或清空。
 - 钉图选取文字：钉住后在本机自动识别文字，鼠标移到文字上变成 I 形光标，拖动选取（Shift+点击延伸、双击选整行、Ctrl+A 全选），Ctrl+C 或操作条复制、翻译；在文字以外拖动或按住 Ctrl 拖动移动钉图，Esc 先取消选取。

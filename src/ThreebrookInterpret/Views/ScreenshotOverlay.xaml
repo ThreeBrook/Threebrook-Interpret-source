@@ -3,7 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="{DynamicResource S.Shot.WindowTitle}" WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False"
         Topmost="True" WindowStartupLocation="Manual" Background="Black" Cursor="Cross"
-        FontFamily="{StaticResource F.Body}" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+        FontFamily="{StaticResource F.Body}" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
+        InputMethod.IsInputMethodEnabled="False">
+    <!-- 关掉输入法：中文输入法开着时 R / L / O 等单键快捷键会被输入法吃掉；标注文字框单独打开 -->
     <Window.Resources>
         <Style x:Key="ToolButton" TargetType="Button" BasedOn="{StaticResource Btn.Ghost}">
             <Setter Property="Height" Value="34"/>
@@ -55,6 +57,7 @@
         </Style>
         <!-- 正在输入的标注文字：透明底、虚线框 -->
         <Style x:Key="AnnotationText" TargetType="TextBox">
+            <Setter Property="InputMethod.IsInputMethodEnabled" Value="True"/>
             <Setter Property="AcceptsReturn" Value="True"/>
             <Setter Property="MinWidth" Value="40"/>
             <Setter Property="Background" Value="Transparent"/>
@@ -125,6 +128,13 @@
                         </Button>
                         <Rectangle Width="1" Margin="4,8" Fill="{DynamicResource B.Border}"/>
                         <Button Style="{StaticResource ToolIconButton}" Content="{StaticResource I.LongShot}" ToolTip="{DynamicResource S.Shot.Long}" Click="LongShot_Click"/>
+                        <!-- 录屏：图标字体里没有录制图标，用圆环 + 红点画 -->
+                        <Button Style="{StaticResource ToolIconButton}" ToolTip="{DynamicResource S.Shot.Record}" Click="Record_Click">
+                            <Grid Width="17" Height="17">
+                                <Ellipse StrokeThickness="1.7" Stroke="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource Self}}"/>
+                                <Ellipse Width="7" Height="7" Fill="{DynamicResource B.Danger}"/>
+                            </Grid>
+                        </Button>
                         <Button Style="{StaticResource ToolButton}" Click="PinTranslate_Click" ToolTip="{DynamicResource S.Shot.PinTranslate}">
                             <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource ToolIcon}" Text="{StaticResource I.Image}"/><TextBlock Text="{DynamicResource S.Shot.PinTranslateLabel}" VerticalAlignment="Center"/></StackPanel>
                         </Button>
