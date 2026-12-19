@@ -15,11 +15,13 @@ namespace ThreebrookInterpret.Views;
 /// 录屏：截图遮罩收起后，在选区四周画边框（RegionFrame），旁边放控制条，ScreenRecorder 在后台按 30 帧 / 秒截取选区。
 /// 停止后控制条变成导出面板：选 GIF 或 MP4（默认格式在设置里），复制（生成到临时目录后把文件放进剪贴板）或保存。
 /// 同一种格式只编码一次，先复制再保存不会重新生成。边框和控制条对截图隐藏，不会被录进去。
+/// 设置里开了"录屏时突出鼠标"时，录制期间鼠标带一个光圈（CursorHaloWindow），屏幕上看得到，也会录进去。
 /// </summary>
 public partial class RecordWindow : Window
 {
     private readonly Rectangle _region;
     private readonly Window _frame;
+    private CursorHaloWindow? _halo;
     private readonly DispatcherTimer _clockTimer = new() { Interval = TimeSpan.FromMilliseconds(200) };
     private readonly Dictionary<string, string> _exported = new(); // 格式 → 已生成的临时文件
     private ScreenRecorder? _recorder;
@@ -47,6 +49,11 @@ public partial class RecordWindow : Window
         await Task.Delay(250);
         if (_closed)
             return;
+        if (App.Settings.Screenshot.RecordCursorHalo)
+        {
+            _halo = new CursorHaloWindow();
+            _halo.StartFollowing();
+        }
         _recorder = new ScreenRecorder(_region);
         _recorder.LimitReached += () => Dispatcher.BeginInvoke(StopRecording);
         _recorder.Start();
@@ -98,6 +105,8 @@ public partial class RecordWindow : Window
         var limitReached = _recorder.Elapsed >= ScreenRecorder.MaxDuration;
         _recording = _recorder.Stop();
         _frame.Hide();
+        _halo?.Close();
+        _halo = null;
         if (_recording.Count == 0)
         {
             Close();
@@ -287,6 +296,7 @@ public partial class RecordWindow : Window
         _closed = true;
         _clockTimer.Stop();
         _frame.Close();
+        _halo?.Close();
         _cancel?.Cancel();
         // 正在编码时等编码线程退出再删临时帧文件
         var recorder = _recorder;

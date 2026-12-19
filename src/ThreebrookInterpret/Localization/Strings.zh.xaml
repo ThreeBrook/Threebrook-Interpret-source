@@ -251,6 +251,8 @@
     <sys:String x:Key="S.Settings.PasteOnSelectHint" xml:space="preserve">在历史窗口按 Enter 或双击时，复制后粘贴到之前的窗口</sys:String>
     <sys:String x:Key="S.Settings.PinTextHint" xml:space="preserve">钉图会在本机自动识别图上的文字：在文字上拖动即可选取，再复制或翻译。在文字以外的地方拖动，或按住 Ctrl 拖动，可以移动钉图。</sys:String>
     <sys:String x:Key="S.Settings.ProductSite" xml:space="preserve">产品主页</sys:String>
+    <sys:String x:Key="S.Settings.RecordCursorHalo" xml:space="preserve">录屏时突出鼠标</sys:String>
+    <sys:String x:Key="S.Settings.RecordCursorHaloHint" xml:space="preserve">鼠标周围加一圈黄色光晕，点击时有波纹，看录屏的人更容易跟上</sys:String>
     <sys:String x:Key="S.Settings.RecordFormat" xml:space="preserve">录屏格式</sys:String>
     <sys:String x:Key="S.Settings.Region" xml:space="preserve">区域</sys:String>
     <sys:String x:Key="S.Settings.RegionTip" xml:space="preserve">腾讯默认 ap-guangzhou；Azure 填资源所在区域，如 eastasia</sys:String>

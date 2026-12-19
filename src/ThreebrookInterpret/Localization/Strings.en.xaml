@@ -251,6 +251,8 @@
     <sys:String x:Key="S.Settings.PasteOnSelectHint" xml:space="preserve">Pressing Enter or double-clicking in the history window copies the item and pastes it into the previous window</sys:String>
     <sys:String x:Key="S.Settings.PinTextHint" xml:space="preserve">Text in pinned images is recognized automatically on your computer. Drag across the text to select it, then copy or translate it. To move the image, drag outside the text or hold Ctrl while dragging.</sys:String>
     <sys:String x:Key="S.Settings.ProductSite" xml:space="preserve">Product</sys:String>
+    <sys:String x:Key="S.Settings.RecordCursorHalo" xml:space="preserve">Highlight the mouse in recordings</sys:String>
+    <sys:String x:Key="S.Settings.RecordCursorHaloHint" xml:space="preserve">A yellow glow around the pointer and a ripple on each click, so viewers can follow along</sys:String>
     <sys:String x:Key="S.Settings.RecordFormat" xml:space="preserve">Recording</sys:String>
     <sys:String x:Key="S.Settings.Region" xml:space="preserve">Region</sys:String>
     <sys:String x:Key="S.Settings.RegionTip" xml:space="preserve">Tencent defaults to ap-guangzhou; for Azure use the resource region, such as eastasia</sys:String>

@@ -60,23 +60,35 @@ internal static class RegionFrame
             {
                 var round = DWMWCP_ROUND;
                 DwmSetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, ref round, sizeof(int));
+                return;
             }
+            // 窗口区域跟着窗口实际大小走：WPF 的 SizeChanged 可能在窗口真正变大之前触发，按那时的大小裁会把
+            // 停止录制后变大的导出面板裁得只剩标题一行。所以在 WM_SIZE 里用系统给的新尺寸重裁。
+            HwndSource.FromHwnd(hwnd)?.AddHook((IntPtr h, int msg, IntPtr wParam, IntPtr lParam, ref bool handled) =>
+            {
+                if (msg == WM_SIZE)
+                {
+                    var size = lParam.ToInt64();
+                    ClipCorners(window, h, (int)(size & 0xFFFF), (int)((size >> 16) & 0xFFFF), card.CornerRadius.TopLeft);
+                }
+                return IntPtr.Zero;
+            });
+            if (GetWindowRect(hwnd, out var rect))
+                ClipCorners(window, hwnd, rect.Right - rect.Left, rect.Bottom - rect.Top, card.CornerRadius.TopLeft);
         };
         if (IsWindows11)
             card.CornerRadius = new CornerRadius(8); // 和系统圆角一致，边线不会被裁掉
-        else
-            window.SizeChanged += (_, _) => ClipCorners(window, card.CornerRadius.TopLeft);
     }
 
     private static bool IsWindows11 => Environment.OSVersion.Version.Build >= 22000;
 
-    private static void ClipCorners(Window window, double radius)
+    /// <summary>width / height 是窗口的物理像素大小。</summary>
+    private static void ClipCorners(Window window, IntPtr hwnd, int width, int height, double radius)
     {
-        var hwnd = new WindowInteropHelper(window).Handle;
-        if (hwnd == IntPtr.Zero || !GetWindowRect(hwnd, out var rect))
+        if (width <= 0 || height <= 0)
             return;
         var diameter = (int)Math.Round(radius * 2 * VisualTreeHelper.GetDpi(window).DpiScaleX);
-        var region = CreateRoundRectRgn(0, 0, rect.Right - rect.Left + 1, rect.Bottom - rect.Top + 1, diameter, diameter);
+        var region = CreateRoundRectRgn(0, 0, width + 1, height + 1, diameter, diameter);
         SetWindowRgn(hwnd, region, true); // 区域交给系统管理，不用自己删
     }
 
@@ -106,6 +118,7 @@ internal static class RegionFrame
 
     private const uint WDA_EXCLUDEFROMCAPTURE = 0x11;
     private const int GWL_EXSTYLE = -20;
+    private const int WM_SIZE = 0x0005;
     private const int WS_EX_TRANSPARENT = 0x20, WS_EX_TOOLWINDOW = 0x80, WS_EX_NOACTIVATE = 0x08000000;
     private const int DWMWA_WINDOW_CORNER_PREFERENCE = 33, DWMWCP_ROUND = 2;
     private const uint SWP_NOSIZE = 0x1, SWP_NOZORDER = 0x4, SWP_NOACTIVATE = 0x10;

@@ -111,6 +111,9 @@ public sealed class ScreenshotSettings
     /// <summary>录屏导出时默认选中的格式：gif / mp4（导出时还能再换）。</summary>
     public string RecordFormat { get; set; } = "gif";
 
+    /// <summary>录屏时在鼠标周围画光圈、点击时画波纹。</summary>
+    public bool RecordCursorHalo { get; set; } = true;
+
     /// <summary>识别引擎：auto（装了高精度识别组件就用 PaddleOCR，否则 Windows 自带）/ windows / paddle。</summary>
     public string OcrEngine { get; set; } = "auto";
 

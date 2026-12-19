@@ -397,6 +397,13 @@
                                         <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding AskSavePath}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
                                     <TextBlock Text="{DynamicResource S.Settings.AskSavePathHint}" Style="{StaticResource Text.Caption}"/>
+                                    <Border Style="{StaticResource RowDivider}" Margin="0,10"/>
+                                    <Grid Style="{StaticResource Row}" MinHeight="40">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <TextBlock Text="{DynamicResource S.Settings.RecordCursorHalo}" Style="{StaticResource RowLabel}"/>
+                                        <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding RecordCursorHalo}" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <TextBlock Text="{DynamicResource S.Settings.RecordCursorHaloHint}" Style="{StaticResource Text.Caption}"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource Card}" Margin="0,16,0,8" DataContext="{Binding Screenshot}">

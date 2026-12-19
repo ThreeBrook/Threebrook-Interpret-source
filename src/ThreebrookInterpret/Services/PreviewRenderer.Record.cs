@@ -29,6 +29,20 @@ internal static partial class PreviewRenderer
             Render(window, directory, theme, name);
             window.Close();
         }
+
+        // 鼠标光圈：平时 / 按住 / 波纹中途 / 波纹快结束，铺在卡片底色上
+        var row = new System.Windows.Controls.StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal };
+        row.SetResourceReference(System.Windows.Controls.Panel.BackgroundProperty, "B.Card");
+        foreach (var (pressed, since) in new[] { (false, double.MaxValue), (true, 0.0), (false, CursorHaloWindow.RippleSeconds / 2), (false, CursorHaloWindow.RippleSeconds * 0.85) })
+        {
+            var halo = new CursorHaloWindow();
+            halo.SetState(pressed, since);
+            var content = (UIElement)halo.Content;
+            halo.Content = null;
+            halo.Close();
+            row.Children.Add(content);
+        }
+        RenderElement(row, directory, theme, "record-halo");
     }
 
     /// <summary>
